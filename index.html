@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Valentine? 💘</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Comic Sans MS', 'Poppins', cursive;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.9);
+      padding: 25px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+    }
+
+    p {
+      font-size: clamp(1rem, 4vw, 1.15rem);
+      color: #333;
+    }
+
+    img {
+      width: 65%;
+      max-width: 180px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      position: relative;
+      height: 90px;
+    }
+
+    button {
+      font-size: 1rem;
+      padding: 12px 22px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      left: 10%;
+    }
+
+    #noBtn {
+      background: #999;
+      color: white;
+      right: 10%;
+    }
+
+    .music-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #ff4d6d;
+      color: white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* AFTER YES SCREEN */
+    .after-yes {
+      display: none;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .after-yes img {
+      width: 100%;
+      border-radius: 20px;
+      margin-top: 15px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="v3.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <button class="music-btn" onclick="toggleMusic()">🔊</button>
+
+    <!-- FIRST SCREEN -->
+    <div id="firstScreen">
+      <h1>oii montu pontu.... 💕</h1>
+      <p>Will you be my Valentine? 🌹</p>
+
+      <img src="v1.gif">
+
+      <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 🙄</button>
+      </div>
+    </div>
+
+    <!-- AFTER YES SCREEN -->
+    <div class="after-yes" id="afterYes">
+      <h1>YAYYYY 💕🥰</h1>
+      <p>You just made me the happiest 💖</p>
+      <p>Aailabu vutki meri 🌹</p>
+
+      <!-- 👉 REPLACE us.jpg WITH YOUR IMAGE NAME -->
+      <img src="v2.gif" alt="Us Together ❤️">
+    </div>
+  </div>
+
+  <script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const music = document.getElementById("bgMusic");
+
+  const firstScreen = document.getElementById("firstScreen");
+  const afterYes = document.getElementById("afterYes");
+
+  function moveButton(e) {
+    const btnRect = noBtn.getBoundingClientRect();
+
+    const offset = 30; // how far (px) the button moves
+
+    let newX = btnRect.left;
+    let newY = btnRect.top;
+
+    // Move away from cursor direction
+    if (e.clientX < btnRect.left + btnRect.width / 2) {
+      newX += offset;
+    } else {
+      newX -= offset;
+    }
+
+    if (e.clientY < btnRect.top + btnRect.height / 2) {
+      newY += offset;
+    } else {
+      newY -= offset;
+    }
+
+    // Keep inside screen
+    const padding = 10;
+    newX = Math.max(padding, Math.min(window.innerWidth - btnRect.width - padding, newX));
+    newY = Math.max(padding, Math.min(window.innerHeight - btnRect.height - padding, newY));
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = `${newX}px`;
+    noBtn.style.top = `${newY}px`;
+    noBtn.style.right = "auto";
+  }
+
+  noBtn.addEventListener("mousemove", moveButton);
+  noBtn.addEventListener("click", moveButton);
+
+  yesBtn.addEventListener("click", () => {
+    firstScreen.style.display = "none";
+    afterYes.style.display = "block";
+  });
+
+  document.body.addEventListener(
+    "click",
+    () => {
+      music.play().catch(() => {});
+    },
+    { once: true }
+  );
+
+  function toggleMusic() {
+    music.paused ? music.play() : music.pause();
+  }
+</script>
+
+
+</body>
+</html>
